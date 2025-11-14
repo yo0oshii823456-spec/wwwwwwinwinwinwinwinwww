@@ -1,0 +1,1031 @@
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    /* Prevent horizontal scrolling on all devices */
+    overflow-x: hidden;
+    width: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+    width: 100%;
+    max-width: 100vw;
+    /* Prevent text from causing overflow */
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Aurora Background Effect - Smooth Aurora Sky */
+.aurora-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: #0a0a0f;
+    overflow: hidden;
+}
+
+.aurora-background::before,
+.aurora-background::after {
+    content: '';
+    position: absolute;
+    width: 400%;
+    height: 400%;
+    border-radius: 50%;
+    animation: aurora-float 30s ease-in-out infinite;
+    filter: blur(120px);
+    opacity: 0.8;
+    will-change: transform, opacity;
+}
+
+.aurora-background::before {
+    background: radial-gradient(circle, rgba(75, 0, 130, 0.6) 0%, rgba(138, 43, 226, 0.4) 30%, transparent 70%);
+    top: -150%;
+    left: -150%;
+    animation-delay: 0s;
+}
+
+.aurora-background::after {
+    background: radial-gradient(circle, rgba(0, 100, 200, 0.5) 0%, rgba(59, 130, 246, 0.3) 30%, transparent 70%);
+    top: -100%;
+    right: -150%;
+    animation-delay: 10s;
+}
+
+@keyframes aurora-float {
+    0% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        opacity: 0.7;
+    }
+    20% {
+        transform: translate(60px, -60px) scale(1.2) rotate(72deg);
+        opacity: 0.9;
+    }
+    40% {
+        transform: translate(-60px, 60px) scale(0.9) rotate(144deg);
+        opacity: 0.8;
+    }
+    60% {
+        transform: translate(40px, 40px) scale(1.15) rotate(216deg);
+        opacity: 0.85;
+    }
+    80% {
+        transform: translate(-40px, -40px) scale(1.05) rotate(288deg);
+        opacity: 0.75;
+    }
+    100% {
+        transform: translate(0, 0) scale(1) rotate(360deg);
+        opacity: 0.7;
+    }
+}
+
+/* Additional Aurora Layers with Smooth Sky-like Movement */
+.aurora-background {
+    background: 
+        radial-gradient(ellipse at 15% 40%, rgba(75, 0, 130, 0.4) 0%, transparent 60%),
+        radial-gradient(ellipse at 85% 70%, rgba(0, 100, 200, 0.35) 0%, transparent 60%),
+        radial-gradient(ellipse at 45% 15%, rgba(138, 43, 226, 0.3) 0%, transparent 60%),
+        radial-gradient(ellipse at 65% 85%, rgba(75, 0, 130, 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 30% 60%, rgba(59, 130, 246, 0.2) 0%, transparent 60%),
+        linear-gradient(180deg, #0a0a0f 0%, #0f0f1a 30%, #1a1a2e 70%, #0a0a0f 100%);
+    background-size: 250% 250%;
+    animation: aurora-shift 25s ease-in-out infinite;
+}
+
+@keyframes aurora-shift {
+    0% {
+        background-position: 0% 0%, 100% 100%, 50% 0%, 0% 100%, 30% 50%, 0% 0%;
+    }
+    20% {
+        background-position: 30% 20%, 70% 80%, 70% 20%, 30% 80%, 50% 60%, 20% 20%;
+    }
+    40% {
+        background-position: 60% 40%, 40% 60%, 90% 40%, 10% 60%, 70% 70%, 40% 40%;
+    }
+    60% {
+        background-position: 40% 60%, 60% 40%, 30% 60%, 70% 40%, 50% 50%, 60% 60%;
+    }
+    80% {
+        background-position: 20% 80%, 80% 20%, 50% 80%, 50% 20%, 30% 40%, 80% 80%;
+    }
+    100% {
+        background-position: 0% 0%, 100% 100%, 50% 0%, 0% 100%, 30% 50%, 0% 0%;
+    }
+}
+
+/* ============================================
+   HEADER & NAVIGATION
+   ============================================ */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 4rem;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 100%;
+    /* Prevent header from causing overflow */
+    flex-wrap: wrap;
+}
+
+.logo {
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.logo-imaginary {
+    color: #8b5cf6;
+}
+
+.logo-inc {
+    color: #3b82f6;
+}
+
+@keyframes glow-pulse-purple {
+    0%, 100% {
+        filter: brightness(1);
+        text-shadow: 
+            0 0 10px rgba(139, 92, 246, 0.8),
+            0 0 20px rgba(139, 92, 246, 0.6),
+            0 0 30px rgba(139, 92, 246, 0.4),
+            0 0 40px rgba(139, 92, 246, 0.3);
+    }
+    50% {
+        filter: brightness(1.3);
+        text-shadow: 
+            0 0 15px rgba(139, 92, 246, 1),
+            0 0 30px rgba(139, 92, 246, 0.8),
+            0 0 45px rgba(139, 92, 246, 0.6),
+            0 0 60px rgba(139, 92, 246, 0.4);
+    }
+}
+
+@keyframes glow-pulse-blue {
+    0%, 100% {
+        filter: brightness(1);
+        text-shadow: 
+            0 0 10px rgba(59, 130, 246, 0.8),
+            0 0 20px rgba(59, 130, 246, 0.6),
+            0 0 30px rgba(59, 130, 246, 0.4),
+            0 0 40px rgba(59, 130, 246, 0.3);
+    }
+    50% {
+        filter: brightness(1.3);
+        text-shadow: 
+            0 0 15px rgba(59, 130, 246, 1),
+            0 0 30px rgba(59, 130, 246, 0.8),
+            0 0 45px rgba(59, 130, 246, 0.6),
+            0 0 60px rgba(59, 130, 246, 0.4);
+    }
+}
+
+.nav {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    flex-wrap: wrap;
+    /* Ensure nav doesn't overflow */
+    max-width: 100%;
+}
+
+.nav-btn {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    will-change: transform;
+    transform: translateZ(0);
+    /* Minimum tap target size for mobile (44x44px recommended) */
+    min-height: 44px;
+    min-width: 44px;
+    /* Prevent text wrapping in buttons */
+    white-space: nowrap;
+    /* Ensure buttons don't shrink below content */
+    flex-shrink: 0;
+}
+
+.nav-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s ease;
+    will-change: transform;
+}
+
+.nav-btn:hover::before {
+    transform: translateX(100%);
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.3);
+}
+
+.home-btn {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(59, 130, 246, 0.25));
+    border-color: rgba(139, 92, 246, 0.4);
+}
+
+.home-btn:hover {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.4), rgba(59, 130, 246, 0.4));
+    box-shadow: 0 5px 20px rgba(139, 92, 246, 0.4);
+}
+
+.shopping-btn {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(59, 130, 246, 0.3));
+    border-color: rgba(139, 92, 246, 0.5);
+}
+
+.shopping-btn:hover {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.5), rgba(59, 130, 246, 0.5));
+    box-shadow: 0 5px 25px rgba(139, 92, 246, 0.5);
+}
+
+/* Glass Morphism Panel - Enhanced Glass Effect */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    padding: 2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+.glass-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        rgba(255, 255, 255, 0.3) 50%, 
+        transparent
+    );
+    opacity: 0.6;
+}
+
+.glass-panel:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 
+        0 12px 48px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        0 0 30px rgba(139, 92, 246, 0.2);
+    transform: translateY(-5px);
+}
+
+/* ============================================
+   MAIN CONTENT AREA
+   ============================================ */
+.main-content {
+    padding: 2rem 4rem 6rem;
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 100%;
+    /* Prevent content overflow */
+    overflow-x: hidden;
+}
+
+/* Desktop: Center content with max-width for readability */
+@media (min-width: 1200px) {
+    .main-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding-left: 4rem;
+        padding-right: 4rem;
+    }
+}
+
+.hero-section {
+    margin-bottom: 6rem;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    color: #ffffff;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 30px rgba(139, 92, 246, 0.5);
+}
+
+.hero-subtitle {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: 300;
+}
+
+/* ============================================
+   CONTENT SECTIONS
+   ============================================ */
+.content-section {
+    margin: 4rem 0;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    padding: 0 1rem;
+    /* Prevent horizontal overflow */
+    box-sizing: border-box;
+}
+
+.content-section.hidden {
+    display: none;
+}
+
+.content-text {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.content-text p {
+    margin-bottom: 1.5rem;
+}
+
+.content-text strong {
+    color: #8b5cf6;
+    font-weight: 600;
+}
+
+/* Services Grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.service-item {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.service-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(139, 92, 246, 0.4);
+    transform: translateY(-5px);
+}
+
+.service-item h3 {
+    color: #8b5cf6;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.service-item p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+}
+
+/* Contact Info */
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.contact-item {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(59, 130, 246, 0.4);
+    transform: translateY(-5px);
+}
+
+.contact-item h3 {
+    color: #3b82f6;
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.contact-item p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.8;
+    margin-bottom: 0.5rem;
+}
+
+/* Products Section */
+.products-section {
+    margin-top: 4rem;
+    margin-bottom: 4rem;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: #ffffff;
+    text-align: center;
+    margin-bottom: 3rem;
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 0 1rem;
+    box-sizing: border-box;
+}
+
+.product-card {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    cursor: pointer;
+    will-change: transform;
+    transform: translateZ(0);
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    /* Prevent card overflow */
+    overflow: hidden;
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    margin-bottom: 1.5rem;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+}
+
+.keyboard-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.keyboard-1 {
+    background: linear-gradient(135deg, #4b0082 0%, #0000cd 100%);
+    box-shadow: inset 0 0 50px rgba(75, 0, 130, 0.5);
+}
+
+.keyboard-2 {
+    background: linear-gradient(135deg, #0066cc 0%, #8b5cf6 100%);
+    box-shadow: inset 0 0 50px rgba(0, 100, 200, 0.5);
+}
+
+.keyboard-3 {
+    background: linear-gradient(135deg, #8b5cf6 0%, #4b0082 100%);
+    box-shadow: inset 0 0 50px rgba(139, 92, 246, 0.5);
+}
+
+.keyboard-4 {
+    background: linear-gradient(135deg, #0000cd 0%, #0066cc 100%);
+    box-shadow: inset 0 0 50px rgba(0, 0, 205, 0.5);
+}
+
+.keyboard-placeholder::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 3s infinite;
+    /* GPU acceleration for smooth animation */
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.product-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-name {
+    font-size: 1.5rem;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.product-description {
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.product-price {
+    font-size: 1.8rem;
+    color: #8b5cf6;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+}
+
+.add-to-cart-btn {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(59, 130, 246, 0.3));
+    border: 1px solid rgba(139, 92, 246, 0.5);
+    color: #ffffff;
+    padding: 0.875rem 1.5rem;
+    border-radius: 15px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+    backdrop-filter: blur(10px);
+    margin-top: auto;
+    /* Mobile: Larger tap target */
+    min-height: 44px;
+    width: 100%;
+    /* Prevent button overflow */
+    box-sizing: border-box;
+}
+
+.add-to-cart-btn:hover {
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.6), rgba(59, 130, 246, 0.6));
+    transform: translateY(-2px);
+    box-shadow: 0 5px 25px rgba(139, 92, 246, 0.5);
+}
+
+.add-to-cart-btn:active {
+    transform: translateY(0);
+}
+
+/* Fade In Animations */
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 1s ease-in-out forwards;
+    will-change: transform, opacity;
+    transform: translateZ(0);
+}
+
+.animated-element {
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+.fade-in:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.fade-in:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.fade-in:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.fade-in:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+.fade-in:nth-child(5) {
+    animation-delay: 0.5s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   RESPONSIVE DESIGN - MOBILE FIRST APPROACH
+   ============================================ */
+
+/* Tablet and below (768px) */
+@media (max-width: 768px) {
+    body {
+        font-size: 15px;
+    }
+
+    /* Performance: Reduce aurora blur and size on mobile */
+    .aurora-background::before,
+    .aurora-background::after {
+        width: 260%;
+        height: 260%;
+        filter: blur(70px);
+        animation-duration: 36s;
+    }
+
+    .aurora-background {
+        animation-duration: 32s;
+        background-size: 200% 200%;
+    }
+
+    /* Header: Stack vertically on mobile */
+    .header {
+        flex-direction: column;
+        gap: 1.5rem;
+        padding: 1.5rem 2rem;
+        align-items: center;
+    }
+
+    .logo {
+        font-size: 2rem;
+        text-shadow: none;
+        text-align: center;
+    }
+
+    /* Navigation: Center and wrap buttons */
+    .nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        width: 100%;
+    }
+
+    .nav-btn {
+        padding: 0.75rem 1.2rem;
+        font-size: 0.9rem;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        /* Ensure minimum tap size */
+        min-height: 44px;
+    }
+
+    /* Main content: Reduce padding on mobile */
+    .main-content {
+        padding: 1rem 2rem 4rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+        line-height: 1.2;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+        line-height: 1.5;
+    }
+
+    /* Grids: Single column on mobile */
+    .products-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        line-height: 1.3;
+    }
+
+    .services-grid,
+    .contact-info {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    /* Performance: Reduce glass effect intensity on mobile */
+    .glass-panel {
+        padding: 1.5rem;
+        backdrop-filter: blur(14px) saturate(140%);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+        box-shadow:
+            0 4px 18px rgba(0, 0, 0, 0.3),
+            inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .product-image {
+        height: 180px;
+    }
+
+    /* Content sections: Full width with padding */
+    .content-section {
+        padding: 0 1rem;
+        margin: 3rem 0;
+    }
+}
+
+/* Small mobile devices (480px) */
+@media (max-width: 480px) {
+    /* Performance: Further reduce aurora effects */
+    .aurora-background::before,
+    .aurora-background::after {
+        width: 220%;
+        height: 220%;
+        filter: blur(55px);
+        opacity: 0.7;
+    }
+
+    .header {
+        gap: 1.1rem;
+        padding: 1rem 1.5rem;
+    }
+
+    .logo {
+        font-size: 1.75rem;
+        letter-spacing: -0.5px;
+    }
+
+    .nav {
+        gap: 0.75rem;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .nav-btn {
+        padding: 0.7rem 1rem;
+        font-size: 0.85rem;
+        /* Ensure buttons are large enough for touch */
+        min-height: 44px;
+        min-width: auto;
+    }
+
+    .main-content {
+        padding: 1rem 1.5rem 4rem;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+        line-height: 1.2;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+        line-height: 1.6;
+        padding: 0 0.5rem;
+    }
+
+    /* Performance: Minimal glass effect on small screens */
+    .glass-panel {
+        padding: 1.25rem;
+        border-radius: 16px;
+        backdrop-filter: blur(10px) saturate(135%);
+        -webkit-backdrop-filter: blur(10px) saturate(135%);
+        box-shadow:
+            0 3px 14px rgba(0, 0, 0, 0.28),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .product-image {
+        height: 160px;
+    }
+
+    .section-title {
+        font-size: 1.75rem;
+        padding: 0 0.5rem;
+    }
+
+    .content-text {
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+
+    .product-name {
+        font-size: 1.3rem;
+    }
+
+    .product-price {
+        font-size: 1.6rem;
+    }
+}
+
+/* Extra small mobile devices (400px) */
+@media (max-width: 400px) {
+    .header {
+        padding: 1rem;
+    }
+
+    .logo {
+        font-size: 1.6rem;
+    }
+
+    .nav {
+        gap: 0.5rem;
+    }
+
+    .nav-btn {
+        padding: 0.65rem 0.9rem;
+        font-size: 0.8rem;
+        min-height: 44px;
+    }
+
+    .main-content {
+        padding: 1rem;
+    }
+
+    .hero-title {
+        font-size: 1.75rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .glass-panel {
+        padding: 1rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .product-name {
+        font-size: 1.2rem;
+    }
+
+    .product-price {
+        font-size: 1.4rem;
+    }
+}
+
+/* Very small mobile devices (360px) */
+@media (max-width: 360px) {
+    .header {
+        padding: 0.875rem;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+    }
+
+    .nav-btn {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.75rem;
+        min-height: 44px;
+    }
+
+    .hero-title {
+        font-size: 1.6rem;
+    }
+
+    .hero-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .glass-panel {
+        padding: 0.875rem;
+    }
+
+    .section-title {
+        font-size: 1.4rem;
+    }
+
+    .product-name {
+        font-size: 1.1rem;
+    }
+
+    .product-price {
+        font-size: 1.3rem;
+    }
+
+    .add-to-cart-btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ============================================
+   TOUCH DEVICE OPTIMIZATIONS
+   ============================================ */
+@media (pointer: coarse) {
+    /* Performance: Slower animations on touch devices */
+    .aurora-background::before,
+    .aurora-background::after {
+        animation-duration: 40s;
+    }
+
+    .aurora-background {
+        animation-duration: 38s;
+    }
+
+    /* UX: Remove hover effects on touch devices */
+    .nav-btn {
+        cursor: default;
+        /* Larger tap targets on touch */
+        min-height: 48px;
+        padding: 0.875rem 1.5rem;
+    }
+
+    .nav-btn::before {
+        display: none;
+    }
+
+    .nav-btn:hover {
+        transform: translateZ(0);
+        box-shadow: none;
+        background: rgba(255, 255, 255, 0.1);
+    }
+
+    .product-card:hover {
+        transform: translateY(0) scale(1);
+    }
+
+    .glass-panel:hover {
+        transform: translateY(0);
+        box-shadow: 
+            0 8px 32px rgba(0, 0, 0, 0.4),
+            inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .service-item:hover,
+    .contact-item:hover {
+        transform: translateY(0);
+    }
+
+    /* Larger tap targets for buttons */
+    .add-to-cart-btn {
+        min-height: 48px;
+        padding: 1rem 1.5rem;
+    }
+}
+
+/* ============================================
+   DESKTOP ENHANCEMENTS
+   ============================================ */
+@media (min-width: 1200px) {
+    /* Desktop: Wider max-width for better spacing */
+    .content-section {
+        max-width: 1200px;
+        padding: 0 2rem;
+    }
+
+    .products-grid {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .main-content {
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+}
+
+@media (min-width: 1600px) {
+    /* Large desktop: Even wider for ultra-wide screens */
+    .content-section {
+        max-width: 1400px;
+    }
+}
